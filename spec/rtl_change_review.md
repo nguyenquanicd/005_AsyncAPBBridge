@@ -62,27 +62,27 @@ Only the production top identifier, its matching filename, directly dependent so
 After approval, verify Python, capture the task-start RTL snapshot, and record baseline rule/lint findings before editing. Then run the corresponding checks on the renamed design.
 
 ```powershell
-& 'C:/Users/PC/AppData/Local/Programs/Python/Python312/python.exe' --version
-& 'C:/Users/PC/AppData/Local/Programs/Python/Python312/python.exe' 'C:/Users/PC/.codex/skills/vlsit-rtl-spec-change-implementer/scripts/vlsit_rtl_change_metrics.py' snapshot 'C:/HQuan/102_MyGithub/VLSIT_RTL_Generator_AI_Model/common_rtl/005_AsyncAPBBridge/rtl' 'C:/HQuan/rtl_snapshots/apbcdc_top_rename_20261026'
+& 'tools/Programs/Python/Python312/python.exe' --version
+& 'tools/Programs/Python/Python312/python.exe' 'tools/.codex/skills/vlsit-rtl-spec-change-implementer/scripts/vlsit_rtl_change_metrics.py' snapshot 'rtl' 'references/rtl_snapshots/apbcdc_top_rename_20261026'
 ```
 
 Baseline commands:
 
 ```powershell
-& 'C:/Users/PC/AppData/Local/Programs/Python/Python312/python.exe' 'C:/Users/PC/.codex/skills/vlsit-rtl-generator/scripts/vlsit_rtl_check.py' check 'C:/HQuan/102_MyGithub/VLSIT_RTL_Generator_AI_Model/common_rtl/005_AsyncAPBBridge/rtl' --report 'C:/HQuan/102_MyGithub/VLSIT_RTL_Generator_AI_Model/common_rtl/005_AsyncAPBBridge/verification/tests/sanity/module_rename_20261026/baseline_rule_report.md'
-& 'C:/Users/PC/AppData/Local/Programs/Python/Python312/python.exe' 'C:/Users/PC/.codex/skills/vlsit-rtl-generator/scripts/vlsit_lint_rtl.py' lint 'C:/HQuan/102_MyGithub/VLSIT_RTL_Generator_AI_Model/common_rtl/filelist.f' --top m_vlsit_apbcdc_top --tool verilator --log 'C:/HQuan/102_MyGithub/VLSIT_RTL_Generator_AI_Model/common_rtl/005_AsyncAPBBridge/verification/tests/sanity/module_rename_20261026/baseline_verilator.log'
-& 'C:/Users/PC/AppData/Local/Programs/Python/Python312/python.exe' 'C:/Users/PC/.codex/skills/vlsit-rtl-generator/scripts/vlsit_lint_rtl.py' lint 'C:/HQuan/102_MyGithub/VLSIT_RTL_Generator_AI_Model/common_rtl/filelist.f' --top m_vlsit_apbcdc_top --tool slang --log 'C:/HQuan/102_MyGithub/VLSIT_RTL_Generator_AI_Model/common_rtl/005_AsyncAPBBridge/verification/tests/sanity/module_rename_20261026/baseline_slang.log'
+& 'tools/Programs/Python/Python312/python.exe' 'tools/.codex/skills/vlsit-rtl-generator/scripts/vlsit_rtl_check.py' check 'rtl' --report 'verification/tests/sanity/module_rename_20261026/baseline_rule_report.md'
+& 'tools/Programs/Python/Python312/python.exe' 'tools/.codex/skills/vlsit-rtl-generator/scripts/vlsit_lint_rtl.py' lint '../filelist.f' --top m_vlsit_apbcdc_top --tool verilator --log 'verification/tests/sanity/module_rename_20261026/baseline_verilator.log'
+& 'tools/Programs/Python/Python312/python.exe' 'tools/.codex/skills/vlsit-rtl-generator/scripts/vlsit_lint_rtl.py' lint '../filelist.f' --top m_vlsit_apbcdc_top --tool slang --log 'verification/tests/sanity/module_rename_20261026/baseline_slang.log'
 ```
 
 Post-change commands:
 
 ```powershell
-& 'C:/Users/PC/AppData/Local/Programs/Python/Python312/python.exe' 'C:/Users/PC/.codex/skills/vlsit-rtl-generator/scripts/vlsit_rtl_check.py' check 'C:/HQuan/102_MyGithub/VLSIT_RTL_Generator_AI_Model/common_rtl/005_AsyncAPBBridge/rtl' --report 'C:/HQuan/102_MyGithub/VLSIT_RTL_Generator_AI_Model/common_rtl/005_AsyncAPBBridge/verification/tests/sanity/module_rename_20261026/final_rule_report.md'
-& 'C:/Users/PC/AppData/Local/Programs/Python/Python312/python.exe' 'C:/Users/PC/.codex/skills/vlsit-rtl-generator/scripts/vlsit_lint_rtl.py' lint 'C:/HQuan/102_MyGithub/VLSIT_RTL_Generator_AI_Model/common_rtl/filelist.f' --top m_vlsit_async_apb_bridge --tool verilator --log 'C:/HQuan/102_MyGithub/VLSIT_RTL_Generator_AI_Model/common_rtl/005_AsyncAPBBridge/verification/tests/sanity/module_rename_20261026/final_verilator.log'
-& 'C:/Users/PC/AppData/Local/Programs/Python/Python312/python.exe' 'C:/Users/PC/.codex/skills/vlsit-rtl-generator/scripts/vlsit_lint_rtl.py' lint 'C:/HQuan/102_MyGithub/VLSIT_RTL_Generator_AI_Model/common_rtl/filelist.f' --top m_vlsit_async_apb_bridge --tool slang --log 'C:/HQuan/102_MyGithub/VLSIT_RTL_Generator_AI_Model/common_rtl/005_AsyncAPBBridge/verification/tests/sanity/module_rename_20261026/final_slang.log'
-& 'C:/Users/PC/AppData/Local/Programs/Python/Python312/python.exe' 'C:/HQuan/102_MyGithub/VLSIT_RTL_Generator_AI_Model/common_rtl/005_AsyncAPBBridge/sdc/check_sdc.py'
-& 'C:/Users/PC/AppData/Local/Programs/Python/Python312/python.exe' 'C:/HQuan/102_MyGithub/VLSIT_RTL_Generator_AI_Model/common_rtl/005_AsyncAPBBridge/verification/vlsit_run_sim.py' quick --out 'C:/HQuan/102_MyGithub/VLSIT_RTL_Generator_AI_Model/common_rtl/005_AsyncAPBBridge/verification/module_rename_20261026'
-& 'C:/Users/PC/AppData/Local/Programs/Python/Python312/python.exe' 'C:/Users/PC/.codex/skills/vlsit-rtl-spec-change-implementer/scripts/vlsit_rtl_change_metrics.py' compare 'C:/HQuan/rtl_snapshots/apbcdc_top_rename_20261026' 'C:/HQuan/102_MyGithub/VLSIT_RTL_Generator_AI_Model/common_rtl/005_AsyncAPBBridge/rtl'
+& 'tools/Programs/Python/Python312/python.exe' 'tools/.codex/skills/vlsit-rtl-generator/scripts/vlsit_rtl_check.py' check 'rtl' --report 'verification/tests/sanity/module_rename_20261026/final_rule_report.md'
+& 'tools/Programs/Python/Python312/python.exe' 'tools/.codex/skills/vlsit-rtl-generator/scripts/vlsit_lint_rtl.py' lint '../filelist.f' --top m_vlsit_async_apb_bridge --tool verilator --log 'verification/tests/sanity/module_rename_20261026/final_verilator.log'
+& 'tools/Programs/Python/Python312/python.exe' 'tools/.codex/skills/vlsit-rtl-generator/scripts/vlsit_lint_rtl.py' lint '../filelist.f' --top m_vlsit_async_apb_bridge --tool slang --log 'verification/tests/sanity/module_rename_20261026/final_slang.log'
+& 'tools/Programs/Python/Python312/python.exe' 'sdc/check_sdc.py'
+& 'tools/Programs/Python/Python312/python.exe' 'verification/vlsit_run_sim.py' quick --out 'verification/module_rename_20261026'
+& 'tools/Programs/Python/Python312/python.exe' 'tools/.codex/skills/vlsit-rtl-spec-change-implementer/scripts/vlsit_rtl_change_metrics.py' compare 'references/rtl_snapshots/apbcdc_top_rename_20261026' 'rtl'
 ```
 
 Expected evidence: no new rule-check or lint errors; the APB CDC quick regression passes all synthesis and metastability runs; the SDC checker passes; no old top symbol remains in production RTL, filelists, runner, testbench, constraints, or specification; the metric reports the RTL path/symbol change against the task-start snapshot.
